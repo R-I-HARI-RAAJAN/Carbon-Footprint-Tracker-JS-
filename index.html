@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌱 Carbon Footprint Tracker</h1>
+        <p>Log your activities to track your daily $\text{CO}_2$ impact.</p>
+    </header>
+
+    <div id="tracker-container">
+        <div id="total-display">
+            <h2>Today's Footprint: <span id="carbon-total">0.00</span> kg $\text{CO}_2$e</h2>
+        </div>
+
+        <div id="impact-bar-container">
+            <div id="impact-bar-label">Daily Budget Used (10 kg $\text{CO}_2$e)</div>
+            <div id="impact-bar">
+                <div id="impact-fill"></div>
+            </div>
+        </div>
+
+        <section id="activity-logger">
+            <h2>Log Activity</h2>
+
+            <div class="input-group">
+                <label for="distance">Minutes Driven (Car):</label>
+                <input type="number" id="distance" placeholder="Minutes" value="30">
+                <button onclick="logActivity('DRIVING', document.getElementById('distance').value)">Log Drive</button>
+            </div>
+
+            <div class="input-group">
+                <label for="meal">Meal Type:</label>
+                <select id="meal">
+                    <option value="BEEF">High-Impact (Beef)</option>
+                    <option value="CHICKEN">Medium-Impact (Chicken)</option>
+                    <option value="VEGETARIAN" selected>Low-Impact (Veggie)</option>
+                </select>
+                <button onclick="logActivity('MEAL', document.getElementById('meal').value)">Log Meal</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
